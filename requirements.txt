@@ -1,0 +1,4 @@
+-r requirements-lite.txt
+sentence-transformers>=3.0
+presidio-analyzer>=2.2
+spacy>=3.7

@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    # SEED_DEMO and ALLOW_UNPROTECTED_DEMO default to false; set ADMIN_API_KEY in .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://secureai:secureai@postgres:5432/secureai
+      QDRANT_URL: http://qdrant:6333
+    depends_on: [postgres, qdrant]
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports: ["6333:6333"]
+    volumes: [qdrant_data:/qdrant/storage]
+  postgres:
+    image: postgres:16
+    environment: {POSTGRES_USER: secureai, POSTGRES_PASSWORD: secureai, POSTGRES_DB: secureai}
+    volumes: [pg_data:/var/lib/postgresql/data]
+volumes: {qdrant_data: {}, pg_data: {}}
