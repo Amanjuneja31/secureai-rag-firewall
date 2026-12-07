@@ -5,6 +5,29 @@ A security layer that sits around a Retrieval-Augmented Generation app and stops
 **Six modules:** secure document ingestion, prompt-injection detection, retrieved-document security, access control, PII detection/redaction, secure response generation.
 **Stack:** Python, FastAPI, Qdrant, Sentence Transformers, LangChain text splitters, Microsoft Presidio, PostgreSQL, Docker. LLM: mock, OpenAI-compatible providers (OpenAI, Ollama, vLLM, LM Studio, Groq, Gemini, OpenRouter), or Anthropic.
 
+## Application Screenshots
+
+### 1. Security Dashboard
+Overview of security activity, blocked attacks, and audit monitoring.
+
+![SecureAI Security Dashboard](screenshots/dashboard.png)
+
+### 2. Security Scanner
+Scans content for prompt injection, suspicious instructions, and sensitive information.
+
+![SecureAI Security Scanner](screenshots/security-scanner.png)
+
+### 3. Document Security
+Demonstrates secure document ingestion, scanning, and quarantine/approval workflows.
+
+![SecureAI Document Security](screenshots/document_security.png)
+
+### 4. Evaluation Dashboard
+Displays security evaluation results and application performance metrics.
+
+![SecureAI Evaluation Dashboard](screenshots/evaluation.png)
+
+
 ## Results (`docs/EVAL_RESULTS.md`)
 
 34 attacks and 12 benign queries, default mock LLM (deliberately vulnerable), Presidio + regex PII:
